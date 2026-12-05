@@ -4077,6 +4077,7 @@ final class MainWindowController: NSWindowController, NSWindowDelegate, BrowserM
             // Keep the find bar above the floating sidebar.
             self?.raiseOverlayPanels()
         }
+        f.shownChanged = { [weak self] shown in (self?.window as? CraWindow)?.floatingSidebarOut = shown }
         f.didHide = { [weak self] in
             self?.floatingOpenedByKey = false
             self?.floatingRevealedAt = nil
@@ -7901,6 +7902,12 @@ final class CraWindow: NSWindow {
     }
     private var leavingFullScreen = false
 
+    /// The hidden sidebar is out over the page. In full screen the window's lights go meanwhile: on macOS 27 they
+    /// showed over its top row, on its toggle (#1205).
+    var floatingSidebarOut = false {
+        didSet { if floatingSidebarOut != oldValue { updateTrafficLights(animated: false) } }
+    }
+
     /// Scenarios (#1177): the window's lights shown again as it leaves full screen, as AppKit does on macOS 27 when it
     /// puts the title bar back into the window (cra://debug?fullScreenExitShowsLights=1).
     static var exitShowsLightsForTests = false
@@ -7911,7 +7918,7 @@ final class CraWindow: NSWindow {
 
     private func updateTrafficLights(animated: Bool, fullScreenChanged: Bool = false) {
         let hide = TrafficLightLayout.windowButtonsHidden(sidebarHidden: trafficLightsHidden, fullScreen: styleMask.contains(.fullScreen),
-                                                          leavingFullScreen: leavingFullScreen)
+                                                          leavingFullScreen: leavingFullScreen, floatingSidebarOut: floatingSidebarOut)
         // The end of a way into or out of full screen sets them again: AppKit can show them as it puts the title bar
         // back, and hidden as the exit started they stayed over the toolbar in the window (#1177).
         guard TrafficLightLayout.setsWindowButtons(hidden: hide, applied: appliedTrafficLightsHidden,

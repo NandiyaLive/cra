@@ -2543,7 +2543,7 @@
 #1174  Tests/Scenarios/developer-row-short-tabs.scenario  1b1f1a5262c1
 #1175  Packages/CraCore/Tests/CraCoreTests/TrafficLightLayoutTests.swift::overAFullScreenWindowThePanelRidesAlong  389abef5da79
 #1175  Packages/CraCore/Tests/CraCoreTests/TrafficLightLayoutTests.swift::theyGoAsFullScreenStartsToEnd  7bc4caeed491
-#1175  Tests/Scenarios/fullscreen-exit-floating-lights.scenario  5b1a0902b5c3
+#1175  Tests/Scenarios/fullscreen-exit-floating-lights.scenario  a077f544c9e1
 #1177  Packages/CraCore/Tests/CraCoreTests/TrafficLightLayoutTests.swift::theEndOfFullScreenSetsThemAgain  931db4e01678
 #1177  Packages/CraCore/Tests/CraCoreTests/TrafficLightLayoutTests.swift::theSidebarOutOverAFullScreenWindowStaysOnItsSpace  ca1f4dd3295e
 #1177  Tests/Scenarios/fullscreen-exit-lights-shown-again.scenario  9604ffbc4d7b
@@ -2589,6 +2589,8 @@
 #1200  Packages/CraCore/Tests/CraCoreTests/ArcDataExportTests.swift::savesUnderArcsNameWithCrasWord  2fc59bffb434
 #1200  Packages/CraCore/Tests/CraCoreTests/ArcDataExportTests.swift::writesArcsMarkdown  f25f15fda821
 #1200  Tests/Scenarios/export-data.scenario  2f69f6a04611
+#1205  Packages/CraCore/Tests/CraCoreTests/TrafficLightLayoutTests.swift::theSidebarOutOverAFullScreenWindowHasNoneOverIt  d9052ba41813
+#1205  Tests/Scenarios/fullscreen-floating-sidebar-lights.scenario  c0ccc3faaa44
 #1210  Packages/CraCore/Tests/CraCoreTests/MobileTests.swift::aPrivateTabsCertificateExceptionStaysInIt  1413b555a78f
 #1210  iOS/CraUITests/CertificateTests.swift::testContinueAnywayInAPrivateTabLeavesNormalTabsWarning  39790b75901e
 #1211  iOS/CraUITests/BrowserTests.swift::testTheLargestTextSizeWrapsAndScrolls  622e89f9a9e3

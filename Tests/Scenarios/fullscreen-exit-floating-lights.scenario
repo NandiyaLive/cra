@@ -17,7 +17,8 @@ wait 3
 cra://debug?floatingSidebar=hold
 wait 1
 cra://debug?windowState=full-out
-expect-log window state full-out: main0 fullscreen=1 .* lightsHidden=1 lights=1\.0,1\.0,1\.0
+# The window's own lights are away while the sidebar is out over the full-screen window (#1205).
+expect-log window state full-out: main0 fullscreen=1 .* lightsHidden=1 lights=hidden,hidden,hidden
 
 # The reporter's way out: the green button on the sidebar out over the page.
 cra://debug?floatingSidebar=pressZoom

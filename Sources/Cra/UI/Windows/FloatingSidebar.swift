@@ -33,9 +33,12 @@ final class FloatingSidebarController {
         didSet {
             guard isShown != oldValue else { return }
             refreshPointerTracking()
+            shownChanged?(isShown)
             if !isShown { didHide?() }
         }
     }
+    /// It came out or went back (the window's lights in full screen follow it, #1205).
+    var shownChanged: ((Bool) -> Void)?
     /// It went back (or is going): a ⌃Space reveal is over (#1094).
     var didHide: (() -> Void)?
     /// A completed hide must not take the panel away from a newer reveal or anchor.

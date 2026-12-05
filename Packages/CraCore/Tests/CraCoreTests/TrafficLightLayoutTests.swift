@@ -51,6 +51,17 @@ struct WindowButtonsHiddenTests {
         #expect(TrafficLightLayout.windowButtonsHidden(sidebarHidden: true, fullScreen: false, leavingFullScreen: false))
     }
 
+    /// The report: in full screen on macOS 27 with the sidebar hidden, the sidebar that slid out from the left edge had
+    /// the window's buttons over its top row, on its toggle, with no menu bar at the top. While it is out they go; back
+    /// in, they return for the title bar the pointer reveals at the top (#308).
+    @Test(.bug("https://github.com/VictorKildahl/cra/issues/1205"))
+    func theSidebarOutOverAFullScreenWindowHasNoneOverIt() {
+        #expect(TrafficLightLayout.windowButtonsHidden(sidebarHidden: true, fullScreen: true, leavingFullScreen: false,
+                                                       floatingSidebarOut: true))
+        #expect(!TrafficLightLayout.windowButtonsHidden(sidebarHidden: true, fullScreen: true, leavingFullScreen: false,
+                                                        floatingSidebarOut: false))
+    }
+
     /// A docked sidebar always shows them, in full screen, out of it and on the way.
     @Test func aShownSidebarAlwaysHasThem() {
         for fullScreen in [false, true] {

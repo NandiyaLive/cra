@@ -1,0 +1,30 @@
+# promise: #1205
+# Full screen with the sidebar hidden, the sidebar slid out from the left edge (the reporter's steps). On macOS 27 the
+# window's own close, minimize and zoom buttons showed over the sidebar's top row, on its toggle, with no menu bar at
+# the top. While the sidebar is out they are hidden now; back in, they return for the title bar the pointer reveals
+# at the top of the screen (#308).
+requires screen
+budget rss=600 stalls50=20
+seed settings.json {"hasSeenImportPrompt": true, "toolbarDefaultMigrated": true}
+cra://open?url=${PAGE}?n=main
+wait 3
+cra://action/toggleSidebar
+wait 2
+cra://debug?fullscreen=1
+wait 3
+cra://debug?windowState=full-in
+expect-log window state full-in: main0 fullscreen=1 .* lightsHidden=1 lights=1\.0,1\.0,1\.0
+
+cra://debug?floatingSidebar=hold
+wait 1
+cra://debug?windowState=full-out
+expect-log window state full-out: main0 fullscreen=1 .* lightsHidden=1 lights=hidden,hidden,hidden
+
+cra://debug?floatingSidebar=release
+cra://debug?floatingSidebar=0
+wait 1
+cra://debug?windowState=full-back
+expect-log window state full-back: main0 fullscreen=1 .* lightsHidden=1 lights=1\.0,1\.0,1\.0
+
+cra://debug?fullscreen=0
+wait 3

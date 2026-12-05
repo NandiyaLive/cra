@@ -30,13 +30,16 @@ public enum TrafficLightLayout {
     /// Whether the window's own buttons are hidden. A hidden sidebar takes them away in a window, as in Arc; full screen
     /// brings them back for the title bar the pointer reveals at the top (#308). On the way out of full screen they
     /// go as it starts: hidden only once it had ended, they showed through the whole exit at the system's corner
-    /// over the page, where the sidebar wasn't, and went late (GitHub #1175).
+    /// over the page, where the sidebar wasn't, and went late (GitHub #1175). While the hidden sidebar is out over a
+    /// full-screen window they go too: on macOS 27 they showed over its top row, on its toggle (GitHub #1205).
     /// - Parameters:
     ///   - sidebarHidden: the window's sidebar is hidden (it may be out over the page, with its own buttons).
     ///   - fullScreen: the window is full screen (its style mask says so).
     ///   - leavingFullScreen: AppKit announced the way out and hasn't finished it.
-    public static func windowButtonsHidden(sidebarHidden: Bool, fullScreen: Bool, leavingFullScreen: Bool) -> Bool {
-        sidebarHidden && (!fullScreen || leavingFullScreen)
+    ///   - floatingSidebarOut: the hidden sidebar is out over the page.
+    public static func windowButtonsHidden(sidebarHidden: Bool, fullScreen: Bool, leavingFullScreen: Bool,
+                                           floatingSidebarOut: Bool = false) -> Bool {
+        sidebarHidden && (!fullScreen || leavingFullScreen || floatingSidebarOut)
     }
 
     /// Whether the window's buttons get their hidden state set now. A change of it does, and so does the end of a way
